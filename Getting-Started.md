@@ -1,8 +1,11 @@
 # Getting Started / Installation
 
+> [!WARNING]
+> if you are from AK Ebersberger, please refer to this [Page](AKEbersberger.md) as most dependencies are already installed on the cluster.
+
 ## Step 1: Clone the Repository
 
-This pipeline is not available as part of nf-core hence you need to clone this repository.
+This pipeline is not available as part of nf-core, hence you need to clone this repository.
 
 ```bash
 git clone git@github.com:felixhaidle/spice-nf.git
@@ -46,6 +49,23 @@ nextflow run [/PATH/TO/]BIONF/spice_library_pipeline \
    --outdir <OUTDIR>
 ```
 
-## Step 4: Run the Pipeline for a full transcriptome
-Please refer to the instructions on the [Usage](Usage) page.
+## Step 4: Run the Pipeline for a Full Transcriptome
 
+
+```bash
+nextflow run [/PATH/TO/]BIONF/spice_library_pipeline \
+   -profile conda \
+   --outdir <OUTDIR> \
+   --species [SPECIES] \
+   --release [RELEASE]
+```
+
+These are the minimal required parameters. A full list of available parameters can be found [here](Configuration-and-Parameters.md).
+
+If you plan to set multiple additional parameters, it's recommended to place them into a `parameters.json` file and provide it to the pipeline using the `--params-file` option. You can also run:
+
+```bash
+nf-core pipelines launch [/PATH/TO/]BIONF/spice_library_pipeline
+```
+
+to access an interactive web interface for setting parameters (requires `nf-core`). However, in most cases, specifying only the `--species` and `--release` parameters is sufficient.

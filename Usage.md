@@ -1,17 +1,19 @@
-# Usage
+# Using the Pipeline
 
-This pipeline supports two usage scenarios:
+Please select the appropriate instructions depending on where you're running the pipeline:
 
-## [Internal Usage](Usage-Internal)
-Simplified usage instructions tailored specifically for internal infrastructure and users.
+## [Running on the AK Ebersberger Cluster](Usage-AKE.md)
 
-- Pre-installed dependencies
-- Internal data repositories and network locations
-- Instructions tailored to internal computing environments
+Follow these instructions if you are executing the pipeline on the AK Ebersberger group's infrastructure:
 
-## [External / General Usage](Usage-External)
-Detailed instructions intended for external users or general usage:
+- Utilize pre-installed dependencies
+- Access internal data repositories and network locations
+- Specific guidelines optimized for the AK Ebersberger computing environment
 
-- Instructions for installing dependencies
-- Guidelines for external or custom setups
-- General configuration recommendations
+## [Running Outside the AK Ebersberger Cluster](Usage-General)
+
+Follow these instructions if you are executing the pipeline on external infrastructure or your own environment:
+
+- Instructions for installing all required dependencies
+- Recommendations for external or custom computing setups
+- General guidelines for configuration and execution

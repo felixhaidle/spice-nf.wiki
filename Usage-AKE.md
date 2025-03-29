@@ -1,7 +1,7 @@
 # Getting Started / Installation
 
 > [!WARNING]  
-> If you are **NOT** from AK Ebersberger, please refer to this [page](Getting-Started.md), as this page makes assumptions about already-installed programs and dependencies.
+> If you are **NOT** from AK Ebersberger, please refer to this [page](Usage-General.md), as this page makes assumptions about already-installed programs and dependencies.
 
 ## Step 1: Clone the Repository
 
