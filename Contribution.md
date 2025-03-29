@@ -1,6 +1,6 @@
-# 🛠️ Contributing
+# Contributing
 
-Thank you for contributing to **[Pipeline Name]**!
+Thank you for contributing to **BIONF/spice_library_pipeline**!
 
 ## Contribution Guidelines
 - Fork the repository.

@@ -2,9 +2,9 @@
 
 ## Workflow Diagram
 
-Below is a detailed diagram representing the overall workflow of the pipeline:
+Below is a diagram representing the overall workflow of the pipeline:
 
-<!-- Paste your Mermaid diagram here -->
+
 ```mermaid
 flowchart TB
     %% Parameters %%
