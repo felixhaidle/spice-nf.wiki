@@ -1,4 +1,4 @@
-# ❓ Troubleshooting & FAQs
+# Troubleshooting & FAQs
 
 ## Common Issues & Solutions
 

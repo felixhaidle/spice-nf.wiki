@@ -2,7 +2,7 @@
 
 Please select the appropriate instructions depending on where you're running the pipeline:
 
-## [Running on the AK Ebersberger Cluster](02_1-Usage-AKE.md)
+## [Running on the AK Ebersberger Cluster](02_1-Usage-AKE)
 
 Follow these instructions if you are executing the pipeline on the AK Ebersberger group's infrastructure:
 
