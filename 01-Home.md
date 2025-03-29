@@ -1,31 +1,34 @@
 # Overview
 
-Welcome to the **<Pipeline Name>** documentation wiki!
+Welcome to the **BIONF/spice_library_pipeline** documentation wiki!
 
 ## Introduction
-The **<Pipeline Name>** pipeline solves the problem of **<describe the biological or computational task it performs>**.
+The **BIONF/spice_library_pipeline** pipeline creates comprehensive annotation libraries for transcriptomes, facilitating detailed analysis of functional annotation scores (FAS) for species-specific transcript datasets.
 
 ## What this pipeline does
-- Feature 1
-- Feature 2
-- Feature 3
+- Downloads and prepares reference sequences and annotation files.
+- Creates structured and annotated libraries from species-specific transcriptomes.
+- Performs extensive Functional Annotation Scoring (FAS).
 
 ## Input Data
-- Describe expected input data formats (e.g., FASTQ, FASTA).
+- Species identifiers and genome release numbers.
+- Reference annotation files and genomic sequences (FASTA, GTF).
 
 ## Output Data
-- Describe pipeline output formats and results.
+- Annotated libraries with functional annotation scores.
+- Structured output directories including detailed annotation results.
 
 ## Dependencies
-- Nextflow (version X.X.X)
+- Nextflow
 - Docker or Singularity
-- Additional software tools
+- Conda (for environment management)
+- SLURM (recommended for job scheduling)
 
-## Quick links
-- [Getting Started](Getting-Started)
-- [Pipeline Workflow](Pipeline-Workflow)
-- [Configuration & Parameters](Configuration-and-Parameters)
-- [Repository Structure](Repository-Structure)
-- [Troubleshooting & FAQs](Troubleshooting-and-FAQs)
-- [Contributing](Contributing)
-- [Citation & Reference](Citation-and-Reference)
+## Quick Links
+- [Usage](02_0-Usage)
+- [Configuration & Parameters](03-Configuration-and-Parameters)
+- [Pipeline Workflow](04-Pipeline-Workflow)
+- [Repository Structure](05-Repository-Structure)
+- [Troubleshooting & FAQs](08-Troubleshooting-and-FAQs)
+- [Contributing](06-Contributing)
+- [Citation & References](07-Citation-and-References)
