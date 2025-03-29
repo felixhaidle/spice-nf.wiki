@@ -1,7 +1,7 @@
 # Getting Started / Installation
 
 > [!WARNING]
-> if you are from AK Ebersberger, please refer to this [Page](02_1_Usage-AKE.md) as most dependencies are already installed on the cluster.
+> if you are from AK Ebersberger, please refer to this [Page](02_1-Usage-AKE.md) as most dependencies are already installed on the cluster.
 
 ## Step 1: Clone the Repository
 
@@ -60,7 +60,7 @@ nextflow run [/PATH/TO/]BIONF/spice_library_pipeline \
    --release [RELEASE]
 ```
 
-These are the minimal required parameters. A full list of available parameters can be found [here](03_Configuration-and-Parameters.md).
+These are the minimal required parameters. A full list of available parameters can be found [here](03-Configuration-and-Parameters.md).
 
 If you plan to set multiple additional parameters, it's recommended to place them into a `parameters.json` file and provide it to the pipeline using the `--params-file` option. You can also run:
 
