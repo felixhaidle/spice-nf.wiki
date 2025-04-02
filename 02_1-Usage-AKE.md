@@ -10,22 +10,17 @@ git clone git@github.com:felixhaidle/spice-nf.git
 ```
 
 ## Step 2: Activate the Nextflow Conplex environment
+If you not have set up conplex yet, please refer to the internal doku wiki in "HowTo Computer/Conplex"
 
+```bash
+conplex load nextflow latest
+```
 
 
 ## Step 3: Quick Test Run
 
-Run the following basic test command to verify your installation:
-
-
-```bash
-nextflow run [/PATH/TO/]BIONF/spice_library_pipeline \
-   -profile test \
-   -c "[/PATH/TO/]BIONF/spice_library_pipeline/conf/AKE.config" \
-   --outdir <OUTDIR>
-```
-
-Alternatively, create a SLURM script `test_spice_library.sh` like this:
+Create a SLURM script `test_spice_library.sh` like this:
+(don't forget to adjust the paths!)
 
 ```bash
 #!/bin/bash
@@ -37,9 +32,9 @@ Alternatively, create a SLURM script `test_spice_library.sh` like this:
 #SBATCH --cpus-per-task=1             
 #SBATCH --mem-per-cpu=2Gb             
 
-nextflow run [/PATH/TO/]BIONF/spice_library_pipeline \
+nextflow run /PATH/TO/BIONF/spice_library_pipeline \
    -profile test \
-   -c "[/PATH/TO/]BIONF/spice_library_pipeline/conf/AKE.config" \
+   -c "/PATH/TO/BIONF/spice_library_pipeline/conf/AKE.config" \
    --outdir <OUTDIR>
 ```
 
@@ -69,7 +64,7 @@ If you confirm that an existing library cannot be reused, create another SLURM s
 
 ```bash
 #!/bin/bash
-#SBATCH --job-name=spice_library_test           
+#SBATCH --job-name=spice_library_pipeline           
 #SBATCH --account=praktikant
 #SBATCH --output=spice_nf_%j.out               
 #SBATCH --error=spice_nf_%j.err                
@@ -77,11 +72,11 @@ If you confirm that an existing library cannot be reused, create another SLURM s
 #SBATCH --cpus-per-task=1             
 #SBATCH --mem-per-cpu=2Gb             
 
-nextflow run [/PATH/TO/]BIONF/spice_library_pipeline \
-   -c "[/PATH/TO/]BIONF/spice_library_pipeline/conf/AKE.config" \
+nextflow run /PATH/TO/BIONF/spice_library_pipeline \
+   -c "/PATH/TO/BIONF/spice_library_pipeline/conf/AKE.config" \
    --outdir <OUTDIR> \
-   --species [SPECIES] \
-   --release [RELEASE]
+   --species <SPECIES> \
+   --release <RELEASE>
 ```
 
 These are the minimal required parameters. A full list of available parameters can be found [here](03-Configuration-and-Parameters).
@@ -91,4 +86,5 @@ If you plan to set multiple additional parameters, it's recommended to place the
 ```bash
 nf-core pipelines launch [/PATH/TO/]BIONF/spice_library_pipeline
 ```
-to access an interactive web interface for setting parameters (requires `nf-core`). However, in most cases, specifying only the `--species` and `--release` parameters is sufficient.
+
+to access an interactive web interface for setting parameters. However, in most cases, specifying only the `--species` and `--release` parameters is sufficient.
