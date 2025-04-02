@@ -3,19 +3,18 @@
 > [!WARNING]  
 > If you are **NOT** from AK Ebersberger, please refer to this [page](02_2-Usage-General), as this page makes assumptions about already-installed programs and dependencies.
 
-## Step 1: Clone the Repository
-
-```bash
-git clone git@github.com:felixhaidle/spice-nf.git
-```
-
-## Step 2: Activate the Nextflow Conplex environment
+## Step 1: Activate the Nextflow Conplex environment
 If you not have set up conplex yet, please refer to the internal doku wiki in "HowTo Computer/Conplex"
+
 
 ```bash
 conplex load nextflow latest
 ```
-
+You can also use your own conda environments, however they will require the following dependencies `nextflow` and the `nf-core` to be installed
+| Tool         | Required Version |
+|--------------|------------------|
+| `nextflow`   | >=24.10.5        | 
+| `nf-core`    | >=3.2.0        | 
 
 ## Step 3: Quick Test Run
 
@@ -32,9 +31,9 @@ Create a SLURM script `test_spice_library.sh` like this:
 #SBATCH --cpus-per-task=1             
 #SBATCH --mem-per-cpu=2Gb             
 
-nextflow run /PATH/TO/BIONF/spice_library_pipeline \
-   -profile test \
-   -c "/PATH/TO/BIONF/spice_library_pipeline/conf/AKE.config" \
+nextflow run https://github.com/felixhaidle/spice-nf.git \
+   -r main \
+   -profile test,AKE \
    --outdir <OUTDIR>
 ```
 
@@ -72,8 +71,8 @@ If you confirm that an existing library cannot be reused, create another SLURM s
 #SBATCH --cpus-per-task=1             
 #SBATCH --mem-per-cpu=2Gb             
 
-nextflow run /PATH/TO/BIONF/spice_library_pipeline \
-   -c "/PATH/TO/BIONF/spice_library_pipeline/conf/AKE.config" \
+nextflow run https://github.com/felixhaidle/spice-nf.git \
+   -profile AKE \
    --outdir <OUTDIR> \
    --species <SPECIES> \
    --release <RELEASE>
@@ -81,7 +80,11 @@ nextflow run /PATH/TO/BIONF/spice_library_pipeline \
 
 These are the minimal required parameters. A full list of available parameters can be found [here](03-Configuration-and-Parameters).
 
-If you plan to set multiple additional parameters, it's recommended to place them into a `parameters.json` file and provide it to the pipeline using the `--params-file` option. You can also run:
+If you plan to set multiple additional parameters, it's recommended to place them into a `parameters.json` file and provide it to the pipeline using the `--params-file` option. 
+
+
+
+You can also run:
 
 ```bash
 nf-core pipelines launch [/PATH/TO/]BIONF/spice_library_pipeline
