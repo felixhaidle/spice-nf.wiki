@@ -9,11 +9,13 @@ Below is a diagram representing the overall workflow of the pipeline:
 flowchart TB
     %% Parameters %%
     subgraph PARAMETERS
-        species[species]
-        release[release]
-        tools_to_remove[tools_to_remove]
-        anno_tools[anno_tools]
-        outdir[outdir]
+    species[species]
+    release[release]
+    anno_tools[anno_tools]
+    outdir[outdir]
+
+
+
     end
 
     %% Processes %%
@@ -25,6 +27,7 @@ flowchart TB
         LIBRARY_RESTRUCTURE[LIBRARY_RESTRUCTURE]
         FAS_SCORING[FAS_SCORING]
         CONCAT_FAS_SCORES[CONCAT_FAS_SCORES]
+        COMPLEXITY[COMPLEXITY]
     end
 
     %% Outputs %%
@@ -34,22 +37,25 @@ flowchart TB
 
     %% Connections %%
     species --> SEQUENCES
-    release --> SEQUENCES
     SEQUENCES --> LIBRARY_INITIALIZATION
 
     species --> LIBRARY_INITIALIZATION
     release --> LIBRARY_INITIALIZATION
+    release --> SEQUENCES
 
-    tools_to_remove --> TOOLS
     anno_tools --> TOOLS
 
-    TOOLS --> LIBRARY_INITIALIZATION
     TOOLS --> FAS_ANNOTATION
+    TOOLS --> LIBRARY_INITIALIZATION
 
     LIBRARY_INITIALIZATION --> FAS_ANNOTATION
     FAS_ANNOTATION --> LIBRARY_RESTRUCTURE
-    LIBRARY_RESTRUCTURE --> FAS_SCORING
+
+    LIBRARY_RESTRUCTURE --> COMPLEXITY
     LIBRARY_RESTRUCTURE --> CONCAT_FAS_SCORES
+
+
+    COMPLEXITY --> FAS_SCORING
 
     FAS_SCORING --> CONCAT_FAS_SCORES
     outdir --> CONCAT_FAS_SCORES
@@ -81,6 +87,11 @@ flowchart TB
 ### LIBRARY_RESTRUCTURE
 - **Description:** Organizes and restructures annotated sequences for optimal downstream processing. Also identifies important domains by assessing wether they are present in all of a genes transcripts. If not all transcripts share a domain it is marked as important, because alternative splicing here leads to a change in function
 - **Python Code:** is located in `get_domain_importance.py` and `restructure_anno.py`
+
+### COMPLEXITY
+- **Description:** Assesses the number of paths per peptide per gene and scores a gene by combining the number of paths and the number of transcripts to estimate runtime for the gene. Genes are emitted in descending scored order so that the genes with the longest estimated runtime will be processed first.
+- **Python Code:** Is located in `sort_genes_by_complexity.py`
+
 
 ### FAS_SCORING
 - **Description:** Calculates all pairiwse feature architecture similarity scores for all transcripts in a gene. Additional arguments for scoring can be provided by setting the [corresponding parameters](03-Configuration-and-Parameters#fasrun-options)
