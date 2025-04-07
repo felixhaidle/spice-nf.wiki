@@ -1,147 +1,186 @@
 # Repository Structure
 
-Here's a description of the repository layout:
+> **Note:** This pipeline was initially generated using the `nf-core pipelines create` command, which provides a standardized template and layout for Nextflow pipelines.  
+> For an overview of the standard nf-core pipeline structure, see the official documentation:  
+> [nf-core Pipeline File Structure](https://nf-co.re/docs/contributing/pipelines/pipeline_file_structure)  
+>   
+> ⚠️ However, this is **not** an official nf-core pipeline, so there may be structural differences.  
+> I've provided additional explanations and clarifications throughout this page that are specific to this pipeline.
 
 ```bash
 repo_root/  
-├── assets/            # Data assets, sample sheets, schemas, and test datasets  
+├── assets/            # Data assets, test files, and comparison scripts  
 ├── bin/               # Python scripts and helper utilities for pipeline processes  
 ├── conf/              # Configuration files for pipeline execution  
 ├── docs/              # Additional documentation and usage guides  
 ├── modules/           # Nextflow modules implementing specific pipeline steps  
 ├── subworkflows/      # Reusable workflow segments (local and nf-core)  
-├── tools/             # External tools, scripts, and utility packages  
 ├── workflows/         # Main workflow definitions and pipeline scripts  
-├── main.nf            # Primary Nextflow pipeline script (entry point)  
-├── nextflow.config    # Default pipeline configuration  
-├── environment.yml    # Conda environment specification  
+├── .github/           # GitHub-specific metadata and templates  
+├── .vscode/           # Editor configuration for VSCode  
+├── .pre-commit-config.yaml  # Pre-commit hook configuration  
+├── .editorconfig      # Editor settings to maintain consistent coding styles  
+├── .gitattributes     # Git attributes configuration  
+├── .gitignore         # Git ignore file  
+├── .nf-core.yml       # nf-core metadata configuration  
+├── .prettierignore    # Prettier ignore rules  
+├── .prettierrc.yml    # Prettier formatting configuration  
+├── CHANGELOG.md       # Project changelog  
+├── CITATIONS.md       # Citation information for pipeline and tools  
 ├── LICENSE            # Licensing information  
 ├── README.md          # Project overview and instructions  
-└── CITATIONS.md       # Citation information for pipeline and tools
+├── environment.yml    # Conda environment specification  
+├── main.nf            # Primary Nextflow pipeline script (entry point)  
+├── modules.json       # nf-core modules manifest  
+├── nextflow.config    # Default pipeline configuration  
+├── nextflow_schema.json # JSON schema for parameter validation  
 ```
 
+further links:
+
+[`.editorconfig`](https://editorconfig.org/) – Editor settings to maintain consistent coding styles.  
+[`.gitignore`](https://git-scm.com/docs/gitignore) – Specifies intentionally untracked files to ignore.  
+[`.gitattributes`](https://git-scm.com/docs/gitattributes) – Defines attributes for pathnames to control Git features.  
+[`.pre-commit-config.yaml`](https://pre-commit.com/) – Hook manager to automate linting/formatting.  
+[`.prettierrc.yml`](https://prettier.io/docs/en/configuration.html) – Configures Prettier's code formatting behavior.  
+[`.prettierignore`](https://prettier.io/docs/en/ignore.html) – Files and directories ignored by Prettier.  
+[`.nf-core.yml`](https://nf-co.re/docs/nf-core-tools/pipelines/create) – nf-core project metadata file.
+
 ## Folder Descriptions
-Clearly describe each folder and file briefly here.
 
 ### assets/
-
-Contains data schemas, Ensembl ID prefixes, and test data (FASTA, GTF files).
+Contains data schemas, test FASTA/GTF files, and comparison scripts.
 
 ```bash
 assets/
-├── ensembl_stable_id_prefixes.json
-├── environment.yml
-├── samplesheet.csv
-├── schema_input.json
+├── compare_libraries/
+│   ├── compare_libraries.py  # Script to compare 2 libraries
+│   └── readme.md  # Documentation for compare_libraries
+├── ensembl_stable_id_prefixes.json  # JSON file containing Ensembl ID prefix data
 └── test_files/
-    ├── subset_chr22.fasta
-    └── subset_chr22.gtf
+    ├── subset_chr22.fasta  # Example FASTA file for testing
+    └── subset_chr22.gtf    # Example GTF file for testing
 ```
 
-## bin/
+Test files were derived from the Ensembl Release 113 human annotation.  
+For more information, see the [Ensembl Human Genome page](https://www.ensembl.org/Homo_sapiens/Info/Index).
 
-Python scripts performing key pipeline tasks (library creation, data parsing, sequence management).
+
+### bin/
+Python scripts performing key pipeline tasks (e.g., domain parsing, filtering, setup).
 
 ```bash
 bin/
-├── Classes/             # Python classes and APIs for data handling
-├── create_library.py
-├── filter_library.py
-├── finish_setup.py
-├── FASResultHandler.py
-├── get_domain_importance.py
-├── parse_domain_out.py
-├── restructure_anno.py
-└── sequences.py
+├── Classes/           # Classes used by the python scripts
+├── create_library.py  # TODO: Add description
+├── FASResultHandler.py  # TODO: Add description
+├── filter_library.py  # TODO: Add description
+├── finish_setup.py  # TODO: Add description
+├── get_domain_importance.py  # TODO: Add description
+├── parse_domain_out.py  # TODO: Add description
+├── restructure_anno.py  # TODO: Add description
+├── sequences.py  # TODO: Add description
+├── sort_genes_by_complexity.py  # TODO: Add description
+└── update_annoTools.py  # TODO: Add description
 ```
 
 ### conf/
-Pipeline configuration files, including default and test execution profiles.
+Pipeline configuration files, including default and test profiles.
 
 ```bash
 conf/
-├── AKE.config
-├── base.config
-├── modules.config
-└── test.config
+├── AKE.config  # Configuration specific for the AKE cluster
+├── base.config  # Base configuration used by the pipeline
+├── modules.config  # Configuration for module integration
+└── test.config  # Configuration used for testing the pipeline
 ```
 
 ### docs/
-
-Additional pipeline documentation, including detailed parameter explanations and usage guidelines.
+Pipeline documentation and usage information.
 
 ```bash
 docs/
-├── output.md
-├── parameters.md
-├── README.md
-└── usage.md
+├── FAS_hex_identifier.md  # Documentation for interpreting hex IDs used in FAS
+├── output.md  # Description of pipeline outputs
+├── parameters.md  # Overview of pipeline parameters
+├── README.md  # Supplementary project documentation
+└── usage.md  # How to use the pipeline step by step
 ```
 
 ### modules/
-
 Nextflow modules that implement specific pipeline functions.
 
 ```bash
 modules/
 └── local/
+    ├── complexity/
+    │   └── main.nf  
     ├── concat/
-    │   └── main.nf
+    │   └── main.nf  
     ├── fas/
     │   ├── annotation/
-    │   │   └── main.nf
+    │   │   └── main.nf  
     │   └── scoring/
-    │       └── main.nf
+    │       └── main.nf  
     ├── initialization/
-    │   └── main.nf
+    │   └── main.nf  
     ├── restructure/
-    │   └── main.nf
+    │   └── main.nf  
     ├── sequences/
-    │   └── main.nf
+    │   └── main.nf  
     └── tools/
-        └── main.nf
+        └── main.nf  
 ```
+These files contain the corresponding process definitions. A description of each module can be found on the [Pipeline Workflow page](04-Pipeline-Workflow).  
+Please note that these modules do not follow nf-core standards, as they are local modules intended solely for use within this pipeline. They perform specific tasks that are only relevant to the SPICE library.
+
 
 ### subworkflows/
-
-Reusable workflow components and scripts from local and community sources (nf-core).
+Reusable workflow components from local and nf-core sources.
 
 ```bash
 subworkflows/
 ├── local/
 │   └── utils_nfcore_spice_library_pipeline_pipeline/
-│       └── main.nf
+│       └── main.nf  # Local reusable workflow module
 └── nf-core/
-    ├── utils_nextflow_pipeline/
-    ├── utils_nfcore_pipeline/
-    └── utils_nfschema_plugin/
+    ├── utils_nfcore_pipeline/      # Utility functions specific to the nf-core pipeline template
+    ├── utils_nextflow_pipeline/    # General utility functions for Nextflow pipelines
+    └── utils_nfschema_plugin/      # Functions related to nf-core schema validation
 ```
 
-### tools/
+The specific versions of the nf-core subworkflows used in this pipeline are listed in the `modules.json` file.
 
-External scripts and utilities, including the SPICE toolkit and comparison scripts.
-
-```bash
-tools/
-├── compare_libraries/
-│   └── compare_libraries.py
-├── SPICE/
-│   ├── spice_library.py
-│   ├── spice_novel.py
-│   └── spice_result.py
-└── spice_library_scripts/
-    ├── create_library.py
-    ├── filter_library.py
-    ├── finish_setup.py
-    └── sequences.py
-```
 
 ### workflows/
-
-
 Primary Nextflow workflow definitions.
 
 ```bash
 workflows/
-└── spice_library_pipeline.nf
+└── spice_library_pipeline.nf  # Main workflow pipeline definition
 ```
+
+### .github/
+Metadata, contribution guides, and issue templates for GitHub integration.
+
+```bash
+.github/
+├── .dockstore.yml  # Dockstore integration metadata
+├── CONTRIBUTING.md  # Guidelines for contributing to the project
+├── ISSUE_TEMPLATE/
+│   ├── bug_report.yml  # Template for reporting bugs
+│   └── feature_request.yml  # Template for suggesting features
+└── PULL_REQUEST_TEMPLATE.md  # Template for GitHub pull requests
+```
+Learn more about the contetns of this folder here: [github community health files](https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/creating-a-default-community-health-file)
+
+### .vscode/
+Editor-specific settings for VSCode.
+
+```bash
+.vscode/
+└── settings.json  # VSCode workspace settings
+```
+
+[`settings.json`](https://code.visualstudio.com/docs/getstarted/settings)
+
