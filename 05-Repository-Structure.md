@@ -72,17 +72,22 @@ Python scripts performing key pipeline tasks (e.g., domain parsing, filtering, s
 ```bash
 bin/
 ├── Classes/           # Classes used by the python scripts
-├── create_library.py  # TODO: Add description
-├── FASResultHandler.py  # TODO: Add description
-├── filter_library.py  # TODO: Add description
-├── finish_setup.py  # TODO: Add description
-├── get_domain_importance.py  # TODO: Add description
-├── parse_domain_out.py  # TODO: Add description
-├── restructure_anno.py  # TODO: Add description
-├── sequences.py  # TODO: Add description
-├── sort_genes_by_complexity.py  # TODO: Add description
-└── update_annoTools.py  # TODO: Add description
+├── create_library.py  
+├── FASResultHandler.py  
+├── filter_library.py  
+├── finish_setup.py  
+├── get_domain_importance.py  
+├── parse_domain_out.py  
+├── restructure_anno.py  
+├── sequences.py  
+├── sort_genes_by_complexity.py  
+└── update_annoTools.py  
 ```
+The Python scripts used here were adapted from the [SPICE repository](https://github.com/chrisbluemel/SPICE).  
+The code contains inline comments to explain its functionality.  
+However, since this is not entirely sufficient, further detailed explanations can be found in a protocol, which is available upon request:  
+[felix.haidle@uni-frankfurt.de](mailto:felix.haidle@uni-frankfurt.de)
+
 
 ### conf/
 Pipeline configuration files, including default and test profiles.

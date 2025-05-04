@@ -10,13 +10,9 @@ If you not have set up conplex yet, please refer to the internal doku wiki in "H
 ```bash
 conplex load nextflow latest
 ```
-You can also use your own conda environments, however they will require the following dependencies `nextflow` and the `nf-core` to be installed
-| Tool         | Required Version |
-|--------------|------------------|
-| `nextflow`   | >=24.10.5        | 
-| `nf-core`    | >=3.2.0        | 
 
-## Step 3: Quick Test Run
+
+## Step 2: Quick Test Run
 
 Create a SLURM script `test_spice_library.sh` like this:
 (don't forget to adjust the paths!)
@@ -37,12 +33,6 @@ nextflow run https://github.com/felixhaidle/spice-nf.git \
    --outdir <OUTDIR>
 ```
 
-Make sure the script is executable:
-
-```bash
-chmod +x test_spice_library.sh
-```
-
 Then run it using:
 
 ```bash
@@ -50,7 +40,7 @@ sbatch test_spice_library.sh
 ```
 
 
-## Step 4: Run the Pipeline for a Full Transcriptome
+## Step 3: Run the Pipeline for a Full Transcriptome
 
 Before creating a new library (which requires significant computational resources and time), verify that the library you intend to use does not already exist. Most libraries are stored in:
 
@@ -74,8 +64,7 @@ If you confirm that an existing library cannot be reused, create another SLURM s
 nextflow run https://github.com/felixhaidle/spice-nf.git \
    -profile AKE \
    --outdir <OUTDIR> \
-   --species <SPECIES> \
-   --release <RELEASE>
+   --species <SPECIES> 
 ```
 
 These are the minimal required parameters. A full list of available parameters can be found [here](03-Configuration-and-Parameters).
@@ -84,7 +73,7 @@ If you plan to set multiple additional parameters, it's recommended to place the
 
 
 
-You can also run:
+You can also clone into the git repository and then run:
 
 ```bash
 nf-core pipelines launch [/PATH/TO/]BIONF/spice_library_pipeline
