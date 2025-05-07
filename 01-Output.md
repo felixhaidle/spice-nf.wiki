@@ -24,6 +24,8 @@ The name of a SPICE library consists of four parts:
 
 The folder `spice_lib_human_113_3ee` from the example therefore contains a SPICE library for the human transcriptome, based on Ensembl release 113, using the annotation tools described by the identifier.
 
+If a custom gtf and fasta file are provided, instead of an Ensembl version number, the name will instead include "custom".
+
 #### FAS Mode Hex Identifier
 
 Each SPICE library is labeled with a **hexadecimal identifier** that reflects the combination of annotation tools used for FAS scoring. This identifier helps differentiate libraries generated with different tool configurations.
@@ -108,7 +110,7 @@ fas_data/
 ```
 
 **annotation/**
-Currently empty. May be used for downstream purposes.
+Empty.
 
 **annotations.json**
 Output of `fas.doAnno`. Contains domain and feature annotations for all collected FAS sequences. Each entry is keyed by gene, protein, and species ID and includes domain positions, E-values, and tool-specific metadata. Also contains a record of the annotation tool versions used.

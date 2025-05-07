@@ -2,7 +2,7 @@
 
 ## Workflow Diagram
 
-Below is a diagram representing the overall workflow of the pipeline:
+Below is a diagram representing the overall workflow of the pipeline, showcasing the processes that are inside the pipeline:
 
 
 ```mermaid
@@ -10,95 +10,120 @@ flowchart TB
     %% Parameters %%
     subgraph PARAMETERS
     species[species]
-    release[release]
     anno_tools[anno_tools]
+    fas_partitions[fas_partitions]
     outdir[outdir]
-
-
-
     end
 
+    anno_tools --> TOOLS
+    species --> SEQUENCES
+    species --> METADATA
+    fas_partitions --> SEED_PARALLELIZATION
+    outdir --> library
+
+
     %% Processes %%
-    subgraph PIPELINE
+    subgraph PREPARATION
         SEQUENCES[SEQUENCES]
+        METADATA[METADATA]
         TOOLS[TOOLS]
+    end
+
+    subgraph LIBRARY INITIALIZATION
         LIBRARY_INITIALIZATION[LIBRARY_INITIALIZATION]
+    end 
+
+    subgraph FAS ANNOTATION
         FAS_ANNOTATION[FAS_ANNOTATION]
         LIBRARY_RESTRUCTURE[LIBRARY_RESTRUCTURE]
-        FAS_SCORING[FAS_SCORING]
-        CONCAT_FAS_SCORES[CONCAT_FAS_SCORES]
+    end
+
+    subgraph FAS SCORING
         COMPLEXITY[COMPLEXITY]
+        SEED_PARALLELIZATION[SEED_PARALLELIZATION]
+        FAS_SCORING[FAS_SCORING]
+        CONCAT_PROTEIN_PAIRS[CONCAT_PROTEIN_PAIRS]
+        CONCAT_GENES[CONCAT_GENES] 
     end
 
     %% Outputs %%
     subgraph OUTPUTS
-        library[library]
+        library[spice_library]
     end
 
     %% Connections %%
-    species --> SEQUENCES
+
+
     SEQUENCES --> LIBRARY_INITIALIZATION
-
-    species --> LIBRARY_INITIALIZATION
-    release --> LIBRARY_INITIALIZATION
-    release --> SEQUENCES
-
-    anno_tools --> TOOLS
-
-    TOOLS --> FAS_ANNOTATION
+    METADATA --> LIBRARY_INITIALIZATION
     TOOLS --> LIBRARY_INITIALIZATION
-
+ 
     LIBRARY_INITIALIZATION --> FAS_ANNOTATION
+
+    FAS_ANNOTATION --> COMPLEXITY
     FAS_ANNOTATION --> LIBRARY_RESTRUCTURE
 
-    LIBRARY_RESTRUCTURE --> COMPLEXITY
-    LIBRARY_RESTRUCTURE --> CONCAT_FAS_SCORES
+    COMPLEXITY --> SEED_PARALLELIZATION
+    LIBRARY_RESTRUCTURE --> SEED_PARALLELIZATION
 
 
-    COMPLEXITY --> FAS_SCORING
+    SEED_PARALLELIZATION --> FAS_SCORING
+    FAS_SCORING --> CONCAT_PROTEIN_PAIRS
 
-    FAS_SCORING --> CONCAT_FAS_SCORES
-    outdir --> CONCAT_FAS_SCORES
+    CONCAT_PROTEIN_PAIRS --> CONCAT_GENES
 
-    CONCAT_FAS_SCORES --> library
-
+    CONCAT_GENES --> library
 ```
 
 ## Process Details
 
 ### SEQUENCES
 - **Input:** `species`, `release`
-- **Description:** Downloads genomic sequences and annotations based on specified species and release parameters if no .gtf and .fasta file have been provided to the pipeline via the corresponding parameters.
-- **Python Code:** is located in `sequences.py`
+- **Description:** Downloads protein sequences and annotation files based on specified species and release parameters if no `.gtf` and `.fasta` files have been provided to the pipeline via the corresponding parameters.
+- **Python Code:** `sequences.py`
+
+### METADATA
+- **Input:** `species`
+- **Description:** Fetches relevant metadata (e.g. taxonomy_id) for the specified species. Is only executed when a custom `.gtf` and `.fasta` are provided. Can be skipped with the parameter `--is_ensembl`, which will avoid API connection to ENSEMBL. In this case the provided species name is used for the library name and the taxonomy id can be provided with the parameter `--taxonomy_id`
+- **Python Code:** `fetch_metadata.py`
 
 ### TOOLS
-- **Input:** `anno_tools`, `tools_to_remove`
-- **Description:** Filters and prepares the annotation tools required for downstream analysis if the parameter tools_to_remove has been specified. By doing so the provided annotation tool(s) will **NOT** be used for annotation.
-- **Python Code:** is located in `update_annoTools.py`. 
+- **Input:** `anno_tools`
+- **Description:** Filters and prepares the annotation tools required for downstream analysis if the parameter `tools_to_remove` has been specified. Tools listed here will **not** be used.
+- **Python Code:** `update_annoTools.py`
 
 ### LIBRARY_INITIALIZATION
-- **Input:** `species`, `release`
-- **Description:** Initializes the primary library structure using species-specific information and annotations, fetches metadata from ensembl.
-- **Python Code:** is located in `create_library.py`,`filter_library.py` and `finish_setup.py`. please note that I chose to split up the code into 3 files to make it easier to read and modify. While this is not up to nf-core standards I think it is better this way (and this pipeline is not part of nf-core).
+- **Description:** Initializes the library folder strucutre and unpacks proteins from the `fasta` file and filters them based on length and annotations from the `gtf` file.  
+- **Python Code:** `create_library.py`, `filter_library.py`, `finish_setup.py`  
+  > _Note: The code was split into multiple files for better readability and maintenance, diverging intentionally from nf-core norms._
 
 ### FAS_ANNOTATION
-- **Description:** Annotates the sequences using the selected annotation tools. This code originates from FAS. Additional arguments can be provided by setting the [corresponding parameters](03-Configuration-and-Parameters#fasdoanno-options)
+- **Description:** Annotates the sequences using the selected annotation tools. Additional arguments can be provided using the relevant [parameters](03-Configuration-and-Parameters#fasdoanno-options).
+
 
 ### LIBRARY_RESTRUCTURE
-- **Description:** Organizes and restructures annotated sequences for optimal downstream processing. Also identifies important domains by assessing wether they are present in all of a genes transcripts. If not all transcripts share a domain it is marked as important, because alternative splicing here leads to a change in function
-- **Python Code:** is located in `get_domain_importance.py` and `restructure_anno.py`
+- **Description:** Organizes and restructures annotated sequences for optimal downstream processing. Identifies important domains by checking whether they are present across all transcripts of a gene. Domains not present in all transcripts are flagged as important due to potential functional differences from alternative splicing.
+- **Python Code:** `get_domain_importance.py`, `restructure_anno.py`
 
 ### COMPLEXITY
-- **Description:** Assesses the number of paths per peptide per gene and scores a gene by combining the number of paths and the number of transcripts to estimate runtime for the gene. Genes are emitted in descending scored order so that the genes with the longest estimated runtime will be processed first.
-- **Python Code:** Is located in `sort_genes_by_complexity.py`
+- **Description:** Assesses the number of paths per peptide per gene and scores each gene based on transcript count and complexity. Higher scoring genes, which are more computationally intensive, are prioritized earlier in processing.
+- **Python Code:** `sort_genes_by_complexity.py`
 
+### SEED_PARALLELIZATION
+- **Input:** `fas_partitions`
+- **Description:** Splits the protein pairs that need to be scored into partitions to enable parallelized scoring. Uses the linearized fas annotation complexity to balance workloads.
+- **Python Code:** `partition_pairs.py`
 
 ### FAS_SCORING
-- **Description:** Calculates all pairiwse feature architecture similarity scores for all transcripts in a gene. Additional arguments for scoring can be provided by setting the [corresponding parameters](03-Configuration-and-Parameters#fasrun-options)
-- **Python Code:** is located in `FASResultHandler.py`
+- **Description:** Computes all pairwise feature architecture similarity (FAS) scores between transcripts of each gene. Additional options can be controlled using [these parameters](03-Configuration-and-Parameters#fasrun-options).
+- **Python Code:** `FASResultHandler.py`
 
+### CONCAT_PROTEIN_PAIRS
+- **Description:** Aggregates FAS scores between individual protein pairs to gene-level summaries.
+- **Python Code:** `merge_protein_pair_scores.py`
 
-### CONCAT_FAS_SCORES
-- **Input:** `outdir`
+### CONCAT_GENES
+- **Input:** outdir
 - **Description:** Combines scored results into the final output library stored at the specified output location.
 - **Python Code:** is located in `FASResultHandler.py` and `parse_domain_out.py`
+

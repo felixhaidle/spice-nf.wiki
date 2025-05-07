@@ -1,34 +1,24 @@
 # Overview
 
-Welcome to the **BIONF/spice_library_pipeline** documentation wiki!
+Welcome to the **spice_library_pipeline** documentation wiki!
 
 ## Introduction
-The **BIONF/spice_library_pipeline** pipeline creates comprehensive annotation libraries for transcriptomes, facilitating detailed analysis of functional annotation scores (FAS) for species-specific transcript datasets.
+The **spice_library_pipeline** creates SPICE libraries used to store pairwise FAS scores of gene transcripts. This allows these values to be reused across multiple EWFD calculations, avoiding the need to recompute them when running SPICE.
 
-## What this pipeline does
-- Downloads and prepares reference sequences and annotation files.
-- Creates structured and annotated libraries from species-specific transcriptomes.
-- Performs extensive Functional Annotation Scoring (FAS).
+In this wiki, you can learn more about the pipeline, its outputs, and how to use it.
 
-## Input Data
-- Species identifiers and genome release numbers.
-- Reference annotation files and genomic sequences (FASTA, GTF).
 
-## Output Data
-- Annotated libraries with functional annotation scores.
-- Structured output directories including detailed annotation results.
+## Overview of the WIKI
 
-## Dependencies
-- Nextflow
-- Docker or Singularity
-- Conda (for environment management)
-- SLURM (recommended for job scheduling)
-
-## Quick Links
-- [Usage](02_0-Usage)
-- [Configuration & Parameters](03-Configuration-and-Parameters)
-- [Pipeline Workflow](04-Pipeline-Workflow)
-- [Repository Structure](05-Repository-Structure)
-- [Troubleshooting & FAQs](08-Troubleshooting-and-FAQs)
-- [Contributing](06-Contributing)
-- [Citation & References](07-Citation-and-References)
+| **Page** | **Description** |
+|----------|-----------------|
+| [Output](01-Output) | Describes the output structure and generated files. |
+| [Usage](02_0-Usage) | Main usage guide for running the pipeline. |
+| [Usage: AKE](02_1-Usage-AKE) | Specific usage instructions for AKE-related workflows. |
+| [Usage: General](02_2-Usage-General) | General usage examples and scenarios. |
+| [Configuration & Parameters](03-Configuration-and-Parameters) | All configuration options and pipeline parameters. |
+| [Pipeline Workflow](04-Pipeline-Workflow) | Step-by-step breakdown of the pipeline’s logic and flow. |
+| [Repository Structure](05-Repository-Structure) | Overview of the repository’s folder and file organization. |
+| [Contributing](06-Contributing) | How to contribute to the project and codebase. |
+| [Citation & References](07-Citation-and-References) | How to cite this pipeline and related resources. |
+| [Troubleshooting](08-Troubleshooting) | Common issues and tips for resolving them. |

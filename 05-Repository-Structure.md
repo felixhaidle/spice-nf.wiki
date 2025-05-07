@@ -67,21 +67,26 @@ For more information, see the [Ensembl Human Genome page](https://www.ensembl.or
 
 
 ### bin/
-Python scripts performing key pipeline tasks (e.g., domain parsing, filtering, setup).
+Python scripts.
 
 ```bash
 bin/
-├── Classes/           # Classes used by the python scripts
-├── create_library.py  
-├── FASResultHandler.py  
-├── filter_library.py  
-├── finish_setup.py  
-├── get_domain_importance.py  
-├── parse_domain_out.py  
-├── restructure_anno.py  
-├── sequences.py  
-├── sort_genes_by_complexity.py  
-└── update_annoTools.py  
+├── Classes/                  # Classes used by the python scripts
+├── tests/                    # Unit tests for ensembl interaction classes
+├── create_library.py
+├── FASResultHandler.py
+├── fetch_metadata.py
+├── filter_library.py
+├── finish_setup.py
+├── get_domain_importance.py
+├── merge_protein_pairs.py
+├── parse_domain_out.py
+├── partition_pairs.py
+├── restructure_anno.py
+├── sequences.py
+├── sort_genes_by_complexity.py
+├── split_batches.py
+└── update_annoTools.py
 ```
 The Python scripts used here were adapted from the [SPICE repository](https://github.com/chrisbluemel/SPICE).  
 The code contains inline comments to explain its functionality.  
@@ -96,7 +101,7 @@ Pipeline configuration files, including default and test profiles.
 conf/
 ├── AKE.config  # Configuration specific for the AKE cluster
 ├── base.config  # Base configuration used by the pipeline
-├── modules.config  # Configuration for module integration
+├── modules.config  # Configurations for processes
 └── test.config  # Configuration used for testing the pipeline
 ```
 
@@ -119,22 +124,19 @@ Nextflow modules that implement specific pipeline functions.
 modules/
 └── local/
     ├── complexity/
-    │   └── main.nf  
     ├── concat/
-    │   └── main.nf  
+    │   ├── genes/
+    │   └── protein_pairs/
     ├── fas/
     │   ├── annotation/
-    │   │   └── main.nf  
     │   └── scoring/
-    │       └── main.nf  
     ├── initialization/
-    │   └── main.nf  
+    ├── metadata/
     ├── restructure/
-    │   └── main.nf  
+    ├── seed_parallelization/
     ├── sequences/
-    │   └── main.nf  
     └── tools/
-        └── main.nf  
+
 ```
 These files contain the corresponding process definitions. A description of each module can be found on the [Pipeline Workflow page](04-Pipeline-Workflow).  
 Please note that these modules do not follow nf-core standards, as they are local modules intended solely for use within this pipeline. They perform specific tasks that are only relevant to the SPICE library.

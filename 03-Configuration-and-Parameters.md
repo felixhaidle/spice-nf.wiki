@@ -24,11 +24,15 @@ Define where the pipeline should find input data and save output data.
 |-----------|-----------|-----------|-----------|-----------|
 | `outdir` | The output directory where the results will be saved. You have to use absolute paths to storage on Cloud infrastructure. | `string` | results | True |
 | `species` | Species name as available on Ensembl, in lowercase (e.g., 'homo_sapiens', 'mus_musculus'). <details><summary>Help</summary><small>Provide the species name in Ensembl format. Must be lowercase with underscores. Example: 'homo_sapiens' for human or 'mus_musculus' for mouse.</small></details>| `string` |  | True |
-| `release` | Ensembl genome release version (e.g., '113'). <details><summary>Help</summary><small>Specify the Ensembl release version for the genome (e.g., 113).</small></details>| `integer` |  | True |
+| `release` | Ensembl genome release version (e.g., 113). Default will automatically retrieve the latest release from the appropriate Ensembl server. <details><summary>Help</summary><small>If null, the latest release will be fetched automatically. Note: Ensembl and Ensembl Genomes (Plants, Fungi, Metazoa) use different release numbers. Please refer to the Ensembl FTP or REST API for the correct version.</small></details>| `number` | -1 |  |
 | `anno_tools` | Path to the directory containing annotation tool files. <details><summary>Help</summary><small>Specify the path to the directory where the annotation tool files are stored. Each file in the directory should describe a tool (e.g., ToolName:ToolVersion).</small></details>| `string` |  | True |
 | `annotation_gtf` | Path to the GTF annotation file. <details><summary>Help</summary><small>Provide the path to the GTF annotation file if available. This parameter is optional.</small></details>| `string` |  |  |
 | `peptide_fasta` | Path to the peptide FASTA file. <details><summary>Help</summary><small>Provide the path to the peptide FASTA file if available. This parameter is optional.</small></details>| `string` |  |  |
 | `exclude_anno` | Annotation tools that should NOT be used for the FAS annotation | `string` |  |  |
+| `is_ensembl` | Indicates whether the input files originate from an Ensembl species. Disables Ensembl API metadata fetching if set to false. | `boolean` | True |  |
+| `fas_partitions` | Number of partitions for the FAS scoring. Fas scoring will be split up into this amount of partitions to reduce the makespan. Make sure that you can run this amount of processes in parallel. Default is 0 (no pre-partitioning, will submit each fas scoring as a sepearte process, not recommended). | `integer` | 0 |  |
+| `exclude_genes` | Comma-separated list of gene IDs to exclude from the FAS scoring similarities for this gene will be set to 1 and only a DET expression will be performed. Example: 'gene1,gene2,gene3'. | `string` |  |  |
+| `taxonomy_id` | In case "is_ensembl" is set to false, this parameter can be used to set a taxonomy, alternatively a  placeholder will be used | `string` |  |  |
 
 ### fas.doAnno options
 
@@ -91,4 +95,3 @@ Parameters used to describe centralised config profiles. These should not be edi
 | Parameter | Description | Type | Default | Required |
 |-----------|-----------|-----------|-----------|-----------|
 | `input` | Not used in this pipeline | `string` |  |  |
-
